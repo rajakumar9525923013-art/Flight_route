@@ -1,0 +1,187 @@
+:root {
+  --bg-start: #071a2f;
+  --bg-end: #0f3b57;
+  --card-bg: rgba(7, 26, 47, 0.82);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --accent: #ffb703;
+  --accent-strong: #fb8500;
+  --text-main: #f7fbff;
+  --text-muted: #b8c8d8;
+  --success: #8ecae6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top left, rgba(255, 183, 3, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(142, 202, 230, 0.14), transparent 25%),
+    linear-gradient(135deg, var(--bg-start), var(--bg-end));
+}
+
+.planner-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card,
+.planner-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.hero-card {
+  padding: 2rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hero-copy,
+.text-muted,
+.status-message {
+  color: var(--text-muted) !important;
+}
+
+.info-panel,
+.result-card,
+.alt-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.route-section + .route-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+}
+
+.route-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.airport-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.airport-pill {
+  padding: 0.75rem;
+  border-radius: 16px;
+  background: rgba(142, 202, 230, 0.08);
+  border: 1px solid rgba(142, 202, 230, 0.18);
+  font-size: 0.95rem;
+}
+
+.airport-pill strong {
+  display: block;
+}
+
+.form-label {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.form-select,
+.form-select:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.form-select option {
+  color: #111;
+}
+
+.btn-primary {
+  border: none;
+  color: #1a1a1a;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.metric:last-child {
+  border-bottom: none;
+}
+
+.metric strong {
+  color: var(--success);
+  text-align: right;
+}
+
+.alt-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.alt-item {
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.alt-item h4 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+#map {
+  width: 100%;
+  min-height: 560px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0b2540;
+  color: var(--text-main);
+}
+
+@media (max-width: 767px) {
+  .hero-card {
+    padding: 1.5rem;
+  }
+
+  .airport-list {
+    grid-template-columns: 1fr;
+  }
+
+  #map {
+    min-height: 380px;
+  }
+}
